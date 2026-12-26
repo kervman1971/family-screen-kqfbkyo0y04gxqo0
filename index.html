@@ -37,7 +37,8 @@
       "photo photo clock"
       "photo photo weather"
       "photo photo pickup"
-      "timers grocery notes";
+      "timers grocery notes"
+      "geddy geddy geddy";
     gap: 14px;
     max-width: 1280px;
     margin: 0 auto;
@@ -189,6 +190,27 @@
   .pickup-row.is-today .pickup-status { color: #40505c; font-weight: 600; }
   .pickup-placeholder { font-size: 18px; line-height: 1.4; color: #7a8794; margin: 12px 2px 0 2px; }
 
+  /* Geddy care */
+  .geddy-panel { grid-area: geddy; display: flex; flex-direction: column; background: #fdf6ec; }
+  .geddy-head { display: flex; align-items: baseline; justify-content: space-between; }
+  #geddy-status { font-size: 15px; color: #7a8794; }
+  .geddy-panel.all-done { background: #e9f6ef; border-color: #9fd3bf; }
+  .geddy-panel.all-done #geddy-status { color: #2e7d6b; font-weight: 700; }
+  #geddy-list {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px; flex: 1 1 auto; min-height: 0;
+  }
+  .geddy-task {
+    display: flex; align-items: center; text-align: left; min-height: 54px;
+    padding: 8px 12px; font-size: 18px; font-weight: 600; color: #26323b;
+    background: #ffffff; border: 1px solid #ecd9b8; border-radius: 12px;
+  }
+  .geddy-task .box { border-color: #c9a86a; }
+  .geddy-task .geddy-name { flex: 1 1 auto; min-width: 0; }
+  .geddy-task .geddy-time { flex: 0 0 auto; margin-left: 8px; font-size: 14px; font-weight: 700; color: #2e7d6b; }
+  .geddy-task.done { background: #e9f6ef; border-color: #9fd3bf; color: #5b7268; }
+  .geddy-task.done .box { background: #2e7d6b; border-color: #2e7d6b; }
+
   /* Timers */
   .timers-panel { grid-area: timers; }
   .preset-row { display: flex; flex-wrap: wrap; margin: 0 -5px; }
@@ -318,6 +340,7 @@
         "photo photo"
         "clock weather"
         "pickup pickup"
+        "geddy geddy"
         "timers grocery"
         "notes notes";
     }
@@ -330,7 +353,7 @@
     body { padding: 12px; padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px), 12px); }
     .grid {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: "today" "photo" "clock" "weather" "pickup" "timers" "grocery" "notes";
+      grid-template-areas: "today" "photo" "clock" "weather" "pickup" "geddy" "timers" "grocery" "notes";
     }
     .panel { padding: 18px; }
     .today-panel { padding: 16px 18px; }
@@ -344,7 +367,7 @@
     #condition { font-size: 22px; }
   }
 
-  /* fit-v2-2026-12-26: whole dashboard on one iPad screen, no page scroll */
+  /* fit-v2-2026-12-26 + geddy-v1-2026-12-26: whole dashboard on one iPad screen, no page scroll */
   .tip { display: none; }
   #loading-note, #js-error { position: fixed; top: 10px; left: 10px; right: 10px; z-index: 50; margin: 0 auto; }
   @media (min-width: 641px) {
@@ -389,35 +412,49 @@
     .note-delete { width: 42px; height: 42px; }
     #clear-checked { min-height: 42px; margin-top: 8px; padding: 6px 14px; }
     .list-empty { font-size: 15px; padding: 8px 2px; }
+    .geddy-task { min-height: 46px; font-size: 16px; padding: 6px 10px; }
+    .geddy-task .box { width: 24px; height: 24px; margin-right: 10px; font-size: 17px; line-height: 20px; }
+    .geddy-task .geddy-time { font-size: 13px; }
+    #geddy-status { font-size: 13px; }
   }
   /* iPad landscape 1024x768 (Safari chrome makes it shorter) */
   @media (min-width: 700px) and (orientation: landscape) {
     .grid {
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
-      grid-template-rows: 56px minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.15fr);
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.05fr);
+      grid-template-rows: 52px minmax(0, 1.05fr) minmax(0, 1.05fr) minmax(0, 1.2fr);
       grid-template-areas:
-        "today today today"
-        "photo clock weather"
-        "photo pickup pickup"
-        "timers grocery notes";
+        "today today today today"
+        "photo photo clock geddy"
+        "photo photo weather geddy"
+        "timers grocery pickup notes";
     }
-    #pickup-list { display: flex; }
-    #pickup-list .pickup-row { flex: 1 1 0; margin: 0 0 0 8px; min-width: 0; }
-    #pickup-list .pickup-row:first-child { margin-left: 0; }
+    #geddy-list { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(6, minmax(0, 1fr)); }
+    #pickup-summary { display: none; }
+    .pickup-row { padding: 5px 8px; margin-top: 5px; }
+    .bin-icon { width: 28px; height: 28px; margin-right: 8px; }
+    .bin-icon svg { width: 20px; height: 20px; }
+    .pickup-name { font-size: 15px; }
+    .pickup-status { font-size: 12px; }
+    #clock { font-size: 48px; }
+    #temp { font-size: 40px; }
   }
   /* iPad portrait 768x1024 */
   @media (min-width: 641px) and (orientation: portrait) {
     .grid {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      grid-template-rows: 56px minmax(0, 1.5fr) minmax(0, .75fr) minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: 56px minmax(0, 1.3fr) minmax(0, .6fr) minmax(0, 1.1fr) minmax(0, .85fr) minmax(0, .9fr);
       grid-template-areas:
         "today today"
         "photo photo"
         "clock weather"
+        "geddy geddy"
         "pickup timers"
         "grocery notes";
     }
     #today-line { font-size: 15px; }
+    #geddy-list { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+    #clock { font-size: 46px; }
+    #temp { font-size: 38px; }
   }
 </style>
 </head>
@@ -471,6 +508,14 @@
       Tell Muse your pickup days and this panel will remind everyone
       what goes out tonight, and when.
     </p>
+  </section>
+
+  <section class="panel geddy-panel" id="geddy-panel" aria-label="Geddy care">
+    <div class="geddy-head">
+      <p class="label">Geddy today</p>
+      <span id="geddy-status"></span>
+    </div>
+    <div id="geddy-list"></div>
   </section>
 
   <section class="panel timers-panel" aria-label="Kitchen timers">
@@ -1369,6 +1414,96 @@ setTimeout(function () {
     renderNotes();
     input.focus();
   });
+
+  /* ---------- Geddy care (saved on this iPad, resets daily) ---------- */
+  var GEDDY_KEY = "geddy-care-v1";
+  var GEDDY_TASKS = [
+    { key: "morning-walk", name: "Morning walk" },
+    { key: "breakfast", name: "Breakfast" },
+    { key: "midday-walk", name: "Midday walk" },
+    { key: "dinner", name: "Dinner" },
+    { key: "evening-walk", name: "Evening walk" },
+    { key: "water", name: "Water refreshed" }
+  ];
+  var geddyPanelEl = document.getElementById("geddy-panel");
+  var geddyListEl = document.getElementById("geddy-list");
+  var geddyStatusEl = document.getElementById("geddy-status");
+  var geddyState = { date: "", done: {} };
+
+  function geddyDateKey(d) {
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+  function geddyTimeLabel(d) {
+    var h = d.getHours();
+    var h12 = h % 12;
+    if (h12 === 0) { h12 = 12; }
+    return h12 + ":" + pad(d.getMinutes()) + " " + (h >= 12 ? "PM" : "AM");
+  }
+  function saveGeddy() {
+    try { window.localStorage.setItem(GEDDY_KEY, JSON.stringify(geddyState)); } catch (e) { /* storage unavailable */ }
+  }
+  function loadGeddy() {
+    var today = geddyDateKey(new Date());
+    try {
+      var saved = window.localStorage.getItem(GEDDY_KEY);
+      if (saved) {
+        var parsed = JSON.parse(saved);
+        if (parsed && parsed.date === today && parsed.done) {
+          geddyState = { date: today, done: parsed.done };
+          return;
+        }
+      }
+    } catch (e) { /* fall through to fresh day */ }
+    geddyState = { date: today, done: {} };
+    saveGeddy();
+  }
+  function renderGeddy() {
+    if (geddyState.date !== geddyDateKey(new Date())) { loadGeddy(); }
+    geddyListEl.innerHTML = "";
+    var doneCount = 0;
+    for (var i = 0; i < GEDDY_TASKS.length; i++) {
+      (function (task) {
+        var doneAt = geddyState.done[task.key] || "";
+        if (doneAt) { doneCount++; }
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "geddy-task" + (doneAt ? " done" : "");
+        btn.setAttribute("aria-pressed", doneAt ? "true" : "false");
+        btn.setAttribute("aria-label", task.name + (doneAt ? ", done at " + doneAt + ". Tap to undo." : ". Tap when done."));
+
+        var box = document.createElement("span");
+        box.className = "box";
+        box.textContent = doneAt ? "\u2713" : "";
+
+        var name = document.createElement("span");
+        name.className = "geddy-name";
+        name.textContent = task.name;
+
+        var time = document.createElement("span");
+        time.className = "geddy-time";
+        time.textContent = doneAt;
+
+        btn.appendChild(box);
+        btn.appendChild(name);
+        btn.appendChild(time);
+        btn.addEventListener("click", function () {
+          if (geddyState.date !== geddyDateKey(new Date())) { loadGeddy(); }
+          if (geddyState.done[task.key]) { delete geddyState.done[task.key]; }
+          else { geddyState.done[task.key] = geddyTimeLabel(new Date()); }
+          saveGeddy();
+          renderGeddy();
+        });
+        geddyListEl.appendChild(btn);
+      })(GEDDY_TASKS[i]);
+    }
+    var allDone = doneCount === GEDDY_TASKS.length;
+    geddyPanelEl.className = "panel geddy-panel" + (allDone ? " all-done" : "");
+    geddyStatusEl.textContent = allDone ? "All done \u2014 good boy, Geddy!" :
+      doneCount + " of " + GEDDY_TASKS.length + " done \u00b7 resets tomorrow";
+  }
+  loadGeddy();
+  renderGeddy();
+  setInterval(renderGeddy, 60000);
 
   renderItems();
   renderNotes();
