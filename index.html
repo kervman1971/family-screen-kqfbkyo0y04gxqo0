@@ -343,6 +343,82 @@
     #temp { font-size: 56px; }
     #condition { font-size: 22px; }
   }
+
+  /* fit-v2-2026-12-26: whole dashboard on one iPad screen, no page scroll */
+  .tip { display: none; }
+  #loading-note, #js-error { position: fixed; top: 10px; left: 10px; right: 10px; z-index: 50; margin: 0 auto; }
+  @media (min-width: 641px) {
+    html, body { height: 100%; overflow: hidden; }
+    body { min-height: 0; padding: 10px; }
+    .grid { height: 100%; max-width: none; gap: 10px; }
+    .panel { min-height: 0; overflow: hidden; padding: 12px 14px; border-radius: 16px; }
+    .label { font-size: 12px; margin-bottom: 5px; }
+    .panel-sub { display: none; }
+    .today-panel { padding: 8px 16px; flex-wrap: nowrap; }
+    #greeting { font-size: 24px; white-space: nowrap; }
+    #today-date { font-size: 15px; margin-top: 2px; white-space: nowrap; }
+    #today-line { font-size: 16px; padding: 8px 14px; margin: 0 0 0 16px; }
+    .photo-panel { min-height: 0; padding: 0; }
+    .photo-controls button { width: 46px; height: 46px; }
+    #clock { font-size: 54px; }
+    #ampm { font-size: 20px; }
+    #place { font-size: 16px; margin-top: 4px; }
+    #temp { font-size: 44px; }
+    #condition { font-size: 20px; margin-left: 10px; }
+    .weather-sub { font-size: 15px; margin-top: 6px; line-height: 1.35; }
+    #weather-status { font-size: 12px; margin-top: 4px; }
+    #pickup-summary { font-size: 16px; margin-bottom: 8px; }
+    .pickup-row { padding: 6px 9px; margin-top: 6px; }
+    .bin-icon { width: 36px; height: 36px; margin-right: 10px; border-radius: 10px; }
+    .bin-icon svg { width: 24px; height: 24px; }
+    .pickup-name { font-size: 17px; }
+    .pickup-status { font-size: 13px; }
+    .pickup-badge { font-size: 12px; padding: 5px 9px; }
+    .timers-panel { display: flex; flex-direction: column; }
+    .preset { min-height: 48px; font-size: 18px; padding: 6px 4px; }
+    .custom-row { margin-top: 8px; }
+    .custom-row input, .custom-row button { min-height: 46px; font-size: 17px; }
+    #timer-list { margin-top: 8px; overflow-y: auto; -webkit-overflow-scrolling: touch; min-height: 0; }
+    .timer { padding: 8px 10px; margin-top: 8px; }
+    .timer-time { font-size: 30px; }
+    .timer-cancel { min-height: 46px; min-width: 70px; }
+    .timer-empty { font-size: 15px; padding: 4px 2px; }
+    .add-row input, .add-row button { min-height: 46px; font-size: 17px; }
+    #grocery-list, #notes-list { margin-top: 8px; flex: 1 1 auto; min-height: 0; }
+    .grocery-item, .note-item { min-height: 46px; font-size: 17px; padding: 8px 12px; }
+    .note-delete { width: 42px; height: 42px; }
+    #clear-checked { min-height: 42px; margin-top: 8px; padding: 6px 14px; }
+    .list-empty { font-size: 15px; padding: 8px 2px; }
+  }
+  /* iPad landscape 1024x768 (Safari chrome makes it shorter) */
+  @media (min-width: 700px) and (orientation: landscape) {
+    .grid {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: 56px minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.15fr);
+      grid-template-areas:
+        "today today today"
+        "photo clock weather"
+        "photo pickup pickup"
+        "timers grocery notes";
+    }
+    #pickup-list { display: flex; }
+    #pickup-list .pickup-row { flex: 1 1 0; margin: 0 0 0 8px; min-width: 0; }
+    #pickup-list .pickup-row:first-child { margin-left: 0; }
+  }
+  /* iPad portrait 768x1024 */
+  @media (min-width: 641px) and (orientation: portrait) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: 56px minmax(0, 1.5fr) minmax(0, .75fr) minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas:
+        "today today"
+        "photo photo"
+        "clock weather"
+        "pickup timers"
+        "grocery notes";
+    }
+    #today-line { font-size: 15px; }
+  }
 </style>
 </head>
 <body>
