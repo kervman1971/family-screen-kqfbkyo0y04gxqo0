@@ -253,11 +253,23 @@
   .timer.done .timer-time { color: #c05f3c; font-weight: 700; }
   .timer.done .timer-name { color: #8a5a2b; }
 
-  /* Grocery + notes (shared list styling) */
+  /* Groceries: the shared Apple Reminders list lives on
+     everyone's phones (groceries-reminders-v1-2026-12-26).
+     A web page can't read Reminders, so this panel is one big
+     tap target that opens the Reminders app on the iPad. */
   .grocery-panel { grid-area: grocery; display: flex; flex-direction: column; }
   .notes-panel { grid-area: notes; display: flex; flex-direction: column; }
-  .grocery-head { display: flex; align-items: baseline; justify-content: space-between; }
-  #grocery-count { font-size: 15px; color: #7a8794; }
+  .open-groceries {
+    flex: 1 1 auto; min-height: 140px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; text-decoration: none;
+    background: #2e7d9b; color: #ffffff; border-radius: 16px;
+    padding: 20px 16px;
+  }
+  .open-groceries:active { opacity: .8; }
+  .open-groceries svg { width: 46px; height: 46px; margin-bottom: 10px; }
+  .open-groceries-title { font-size: 31px; font-weight: 800; line-height: 1.1; }
+  .open-groceries-sub { font-size: 16px; line-height: 1.4; margin-top: 9px; color: #e3f0f5; }
   .add-row { display: flex; }
   .add-row input {
     flex: 1 1 auto; min-width: 0; min-height: 54px; padding: 10px 14px;
@@ -269,26 +281,17 @@
     font-size: 19px; font-weight: 700; color: #ffffff; border: 0;
     border-radius: 0 13px 13px 0;
   }
-  .grocery-panel .add-row button { background: #2e7d9b; }
   .notes-panel .add-row button { background: #c86b98; }
-  #grocery-list, #notes-list {
+  #notes-list {
     list-style: none; margin: 12px 0 0 0; padding: 0;
     overflow-y: auto; -webkit-overflow-scrolling: touch;
   }
-  #grocery-list li, #notes-list li { margin: 0 0 8px 0; }
-  .grocery-item {
-    display: flex; align-items: center; width: 100%; text-align: left;
-    min-height: 54px; padding: 12px 14px; font-size: 21px; color: #26323b;
-    background: #f4fafb; border: 1px solid #d8e8ec; border-radius: 12px;
-  }
+  #notes-list li { margin: 0 0 8px 0; }
   .box {
     flex: 0 0 auto; width: 28px; height: 28px; margin-right: 14px;
     border: 2px solid #9db8c2; border-radius: 8px;
     font-size: 20px; line-height: 24px; text-align: center; color: #ffffff;
   }
-  .grocery-item.checked { color: #93a3b3; }
-  .grocery-item.checked .item-text { text-decoration: line-through; }
-  .grocery-item.checked .box { background: #2e7d6b; border-color: #2e7d6b; }
   .note-item {
     display: flex; align-items: center;
     min-height: 54px; padding: 10px 8px 10px 16px; font-size: 20px; line-height: 1.3;
@@ -301,12 +304,6 @@
     background: #ffffff; border: 1px solid #f3d3e0; border-radius: 50%;
   }
   .list-empty { font-size: 18px; color: #7a8794; padding: 14px 2px; }
-  #clear-checked {
-    margin-top: 12px; min-height: 50px; padding: 10px 18px; align-self: flex-start;
-    font-size: 16px; font-weight: 700; color: #40505c;
-    background: #eef4f5; border: 1px solid #d8e8ec; border-radius: 12px;
-  }
-  #clear-checked:disabled { opacity: .4; }
 
   #js-error {
     display: none; max-width: 1280px; margin: 0 auto 14px auto;
@@ -412,10 +409,13 @@
     .timer-cancel { min-height: 42px; min-width: 60px; margin-left: 8px; font-size: 14px; }
     .timer-empty { font-size: 15px; padding: 4px 2px; }
     .add-row input, .add-row button { min-height: 46px; font-size: 17px; }
-    #grocery-list, #notes-list { margin-top: 8px; flex: 1 1 auto; min-height: 0; }
-    .grocery-item, .note-item { min-height: 46px; font-size: 17px; padding: 8px 12px; }
+    .open-groceries { min-height: 0; padding: 12px 10px; border-radius: 14px; }
+    .open-groceries svg { width: 32px; height: 32px; margin-bottom: 6px; }
+    .open-groceries-title { font-size: 24px; }
+    .open-groceries-sub { font-size: 13px; margin-top: 5px; }
+    #notes-list { margin-top: 8px; flex: 1 1 auto; min-height: 0; }
+    .note-item { min-height: 46px; font-size: 17px; padding: 8px 12px; }
     .note-delete { width: 42px; height: 42px; }
-    #clear-checked { min-height: 42px; margin-top: 8px; padding: 6px 14px; }
     .list-empty { font-size: 15px; padding: 8px 2px; }
     .geddy-task { min-height: 46px; font-size: 16px; padding: 6px 10px; }
     .geddy-task .box { width: 24px; height: 24px; margin-right: 10px; font-size: 17px; line-height: 20px; }
@@ -538,17 +538,14 @@
     <div id="timer-list"><div class="timer-empty">No timer running. Tap a time above.</div></div>
   </section>
 
-  <section class="panel grocery-panel" aria-label="Grocery list">
-    <div class="grocery-head">
-      <p class="label">Grocery list</p>
-      <span id="grocery-count"></span>
-    </div>
-    <form class="add-row" id="add-form">
-      <input id="add-input" type="text" placeholder="Add an item…" aria-label="Add a grocery item" autocomplete="off" />
-      <button type="submit">Add</button>
-    </form>
-    <ul id="grocery-list"><li><div class="list-empty">List is empty — add your first item above.</div></li></ul>
-    <button type="button" id="clear-checked">Clear checked</button>
+  <!-- groceries-reminders-v1-2026-12-26 -->
+  <section class="panel grocery-panel" aria-label="Groceries">
+    <p class="label">Groceries</p>
+    <a class="open-groceries" href="x-apple-reminderkit://">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6" fill="#ffffff" stroke="none"/><circle cx="17" cy="20" r="1.6" fill="#ffffff" stroke="none"/><path d="M2.5 3h2l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg>
+      <span class="open-groceries-title">Open Groceries</span>
+      <span class="open-groceries-sub">Shared list, synced to everyone's phones.<br />Tap to add or check off in Reminders.<br />Back: Home button, then the Geddy icon.</span>
+    </a>
   </section>
 
   <section class="panel notes-panel" aria-label="Family notes">
@@ -642,7 +639,7 @@ setTimeout(function () {
      ============================================================ */
   var TODAY_LINES = [
     "Check the bins panel to see what goes out tonight.",
-    "What's for dinner tonight? Add anything missing to the grocery list.",
+    "What's for dinner tonight? Check the shared Groceries list.",
     "Have a wonderful day, everyone.",
     "Don't forget to give Geddy a scratch behind the ears.",
     "New family photos? Send them to Muse to add to the slideshow."
@@ -1260,97 +1257,6 @@ setTimeout(function () {
     renderTimers();
   }, 250);
 
-  /* ---------- Grocery list (saved on this iPad) ---------- */
-  var GROCERY_KEY = "kitchen-grocery-list-v1";
-  var listEl = document.getElementById("grocery-list");
-  var countEl = document.getElementById("grocery-count");
-  var clearBtn = document.getElementById("clear-checked");
-  var items = [];
-
-  try {
-    var savedItems = window.localStorage.getItem(GROCERY_KEY);
-    if (savedItems) {
-      var parsedItems = JSON.parse(savedItems);
-      if (parsedItems && parsedItems.length) { items = parsedItems; }
-    }
-  } catch (e) { items = []; }
-
-  function saveItems() {
-    try { window.localStorage.setItem(GROCERY_KEY, JSON.stringify(items)); } catch (e) { /* storage unavailable */ }
-  }
-
-  function renderItems() {
-    listEl.innerHTML = "";
-    var remaining = 0;
-    var checked = 0;
-    var i;
-    for (i = 0; i < items.length; i++) {
-      if (items[i].checked) { checked++; } else { remaining++; }
-    }
-    countEl.textContent = items.length === 0 ? "" :
-      remaining + (remaining === 1 ? " item" : " items") + " to get";
-    clearBtn.disabled = checked === 0;
-
-    if (items.length === 0) {
-      var li = document.createElement("li");
-      var empty = document.createElement("div");
-      empty.className = "list-empty";
-      empty.textContent = "List is empty — add your first item above.";
-      li.appendChild(empty);
-      listEl.appendChild(li);
-      return;
-    }
-
-    for (i = 0; i < items.length; i++) {
-      (function (index) {
-        var item = items[index];
-        var li = document.createElement("li");
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "grocery-item" + (item.checked ? " checked" : "");
-        btn.setAttribute("aria-pressed", item.checked ? "true" : "false");
-        btn.setAttribute("aria-label", item.text + (item.checked ? ", checked. Tap to uncheck." : ". Tap to check off."));
-
-        var box = document.createElement("span");
-        box.className = "box";
-        box.textContent = item.checked ? "✓" : "";
-
-        var text = document.createElement("span");
-        text.className = "item-text";
-        text.textContent = item.text;
-
-        btn.appendChild(box);
-        btn.appendChild(text);
-        btn.addEventListener("click", function () {
-          items[index].checked = !items[index].checked;
-          saveItems();
-          renderItems();
-        });
-
-        li.appendChild(btn);
-        listEl.appendChild(li);
-      })(i);
-    }
-  }
-
-  document.getElementById("add-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var input = document.getElementById("add-input");
-    var text = input.value.replace(/^\s+|\s+$/g, "");
-    if (!text) { return; }
-    items.push({ text: text, checked: false });
-    input.value = "";
-    saveItems();
-    renderItems();
-    input.focus();
-  });
-
-  clearBtn.addEventListener("click", function () {
-    items = items.filter(function (item) { return !item.checked; });
-    saveItems();
-    renderItems();
-  });
-
   /* ---------- Family notes (saved on this iPad) ---------- */
   var NOTES_KEY = "family-notes-v1";
   var notesListEl = document.getElementById("notes-list");
@@ -1510,7 +1416,6 @@ setTimeout(function () {
   renderGeddy();
   setInterval(renderGeddy, 60000);
 
-  renderItems();
   renderNotes();
   renderTimers();
   var loadingNote = document.getElementById("loading-note");
